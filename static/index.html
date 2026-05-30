@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手工皮雕作品展示平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🧵 手工皮雕作品展示平台</h1>
+        <nav>
+            <button onclick="showPage('home')">作品广场</button>
+            <button onclick="showPage('creators')">创作者</button>
+            <button onclick="showPage('register')">注册成为创作者</button>
+            <button onclick="showPage('publish')">发布作品</button>
+            <button onclick="showPage('favorites')">我的收藏</button>
+        </nav>
+        <div id="userInfo" class="user-info">
+            <span id="currentUser">未登录</span>
+            <select id="userSelect" onchange="switchUser(this.value)">
+                <option value="">选择身份</option>
+            </select>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <div id="homePage" class="page">
+            <h2>🎨 作品广场</h2>
+            <div id="artworksList" class="artworks-grid"></div>
+        </div>
+
+        <div id="creatorsPage" class="page" style="display:none;">
+            <h2>👤 创作者列表</h2>
+            <div id="creatorsList" class="creators-grid"></div>
+        </div>
+
+        <div id="registerPage" class="page" style="display:none;">
+            <h2>📝 创作者注册</h2>
+            <form id="registerForm" class="form">
+                <div class="form-group">
+                    <label>昵称：</label>
+                    <input type="text" id="regNickname" required>
+                </div>
+                <div class="form-group">
+                    <label>风格标签：</label>
+                    <select id="regStyle" required>
+                        <option value="欧式">欧式</option>
+                        <option value="美式">美式</option>
+                        <option value="日式">日式</option>
+                        <option value="中式">中式</option>
+                        <option value="混合">混合</option>
+                    </select>
+                </div>
+                <button type="submit">注册</button>
+            </form>
+        </div>
+
+        <div id="publishPage" class="page" style="display:none;">
+            <h2>🖼️ 发布作品</h2>
+            <form id="publishForm" class="form">
+                <div class="form-group">
+                    <label>作品标题：</label>
+                    <input type="text" id="artTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>皮革类型：</label>
+                    <select id="artLeather" required>
+                        <option value="植鞣革">植鞣革</option>
+                        <option value="铬鞣革">铬鞣革</option>
+                        <option value="混合革">混合革</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>工艺：</label>
+                    <select id="artCraft" required>
+                        <option value="雕刻">雕刻</option>
+                        <option value="染色">染色</option>
+                        <option value="编织">编织</option>
+                        <option value="烫金">烫金</option>
+                        <option value="混合">混合</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>图片URL：</label>
+                    <input type="url" id="artImage" placeholder="https://..." required>
+                </div>
+                <div class="form-group">
+                    <label>难度：</label>
+                    <select id="artDifficulty" required>
+                        <option value="初级">初级</option>
+                        <option value="中级">中级</option>
+                        <option value="高级">高级</option>
+                        <option value="大师级">大师级</option>
+                    </select>
+                </div>
+                <button type="submit">发布作品</button>
+            </form>
+        </div>
+
+        <div id="favoritesPage" class="page" style="display:none;">
+            <h2>⭐ 我的收藏</h2>
+            <div id="favoritesList" class="artworks-grid"></div>
+        </div>
+
+        <div id="detailPage" class="page" style="display:none;">
+            <button onclick="showPage('home')" class="back-btn">← 返回作品广场</button>
+            <div id="artworkDetail"></div>
+        </div>
+
+        <div id="creatorDetailPage" class="page" style="display:none;">
+            <button onclick="showPage('creators')" class="back-btn">← 返回创作者列表</button>
+            <div id="creatorDetail"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
